@@ -9,11 +9,41 @@ const pool= mysql.createPool({
     database: process.env.MYSQL_DATABASE
 }).promise()
 
-async function getlib(){
-    const [rows] = await pool.query("SELECT * FROM Books")
+export async function getlibs(){
+    const [rows] = await pool.query("SELECT * FROM notes")
     return rows
 }
 
-const lib= await getlib()
-console.log(lib);
+export async function getlib(id){
+    const [rows] = await pool.query(`SELECT * FROM notes
+        WHERE id = ?`,[id])
+    return rows
+}
 
+export async function createlib(title , content){
+   const result= await pool.query(`
+      INSERT INTO notes (title , content)
+        value(?,?)
+        `,[title , content])
+        const id = result.insertId
+        return getlib(id)
+}
+
+export async function deletelib() {
+    const result= await pool.query("DELETE FROM notes WHERE id > 5")
+    return result
+    
+}
+
+export async function droplib() {
+    const result= await pool.query("drop table notes")
+    return result
+    
+}
+
+
+
+
+
+const result= await getlib()
+console.log(result);

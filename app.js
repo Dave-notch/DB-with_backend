@@ -3,10 +3,15 @@ import express from 'express'
 const app = express()
 app.use(express.json())
 
-import {getlibs,getlib,createlib} from './backend.js'
+import {getlibs,getlib,createlib,deletelib} from './backend.js'
 
 app.get("/notes", async (req,res)=>{
   const notes = await getlibs()
+    res.send(notes)
+})
+
+app.get("/notes/delete", async (req,res)=>{
+  const notes = await deletelib()
     res.send(notes)
 })
 
